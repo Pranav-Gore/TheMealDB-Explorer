@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: themealdb-explorer
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=1h
+
+# Cache TTL in milliseconds
+cache:
+  ttl:
+    meals: 3600000    # 1 hour
+    categories: 86400000  # 24 hours
+
+# TheMealDB API Configuration
+themealdb:
+  api:
+    base-url: https://www.themealdb.com/api/json/v1/1
+    api-key: 1
